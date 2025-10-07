@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.util.Log
 import com.mundosvirtuales.telpo.domain.model.BoundingBox
 import com.mundosvirtuales.telpo.domain.model.DetectionResult
+import dagger.hilt.android.qualifiers.ApplicationContext
 import org.tensorflow.lite.Interpreter
 import org.tensorflow.lite.gpu.GpuDelegate
 import java.io.FileInputStream
@@ -12,8 +13,13 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.MappedByteBuffer
 import java.nio.channels.FileChannel
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class YoloDetector(private val context: Context) : ObjectDetector {
+@Singleton
+class YoloDetector @Inject constructor(
+    @param:ApplicationContext private val context: Context
+) : ObjectDetector {
 
     companion object {
         private const val TAG = "YoloDetector"
